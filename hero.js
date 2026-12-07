@@ -3,7 +3,7 @@
 
 const canvas = document.querySelector(".hero__canvas");
 const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: false });
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 
 if (gl) init();
 else canvas.remove();
@@ -33,7 +33,7 @@ function init() {
     proj.x /= uAspect;
     gl_Position = vec4(proj + uOffset, 0.0, 1.0);
 
-    float depth = smoothstep(4.6, 2.3, z);
+    float depth = 1.0 - smoothstep(2.3, 4.6, z);
     vHot = step(0.988, aSeed);
     gl_PointSize = (1.3 + depth * 2.4 + vHot * 3.5) * uDpr;
     vAlpha = (0.2 + depth * 0.95) * (1.0 - uScroll * 0.8);
@@ -48,7 +48,7 @@ function init() {
   void main() {
     float d = length(gl_PointCoord - 0.5);
     if (d > 0.5) discard;
-    float a = smoothstep(0.5, 0.05, d) * vAlpha;
+    float a = (1.0 - smoothstep(0.05, 0.5, d)) * vAlpha;
     vec3 base = vec3(0.91, 0.914, 0.894);
     vec3 hot = vec3(1.0, 0.353, 0.122);
     float pulse = 0.6 + 0.4 * sin(uTime * 2.0 + gl_FragCoord.x * 0.05);
@@ -107,9 +107,13 @@ function init() {
     mouse.ty = (e.clientY / innerHeight) * 2 - 1;
   }, { passive: true });
 
-  let visible = true, running = false;
+  // `still` tracks the live reduced-motion preference: one static frame when set,
+  // continuous rendering (while the canvas is visible) when not.
+  let visible = true, running = false, still = motionQuery.matches;
   const loop = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(canvas);
+  motionQuery.addEventListener("change", (e) => { still = e.matches; loop(); });
+  addEventListener("resize", () => { if (still) loop(); });
 
   const start = performance.now();
   function frame(now) {
@@ -120,7 +124,7 @@ function init() {
 
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(u.uTime, reduceMotion ? 8 : (now - start) / 1000);
+    gl.uniform1f(u.uTime, still ? 8 : (now - start) / 1000);
     gl.uniform1f(u.uAspect, aspect);
     gl.uniform1f(u.uScroll, scroll);
     gl.uniform1f(u.uDpr, dpr);
@@ -129,11 +133,10 @@ function init() {
     gl.uniform2f(u.uOffset, wide ? 0.48 : 0, wide ? 0 : 0.42);
     gl.drawArrays(gl.POINTS, 0, SPHERE + RING);
 
-    if (visible && !reduceMotion) requestAnimationFrame(frame);
+    if (visible && !still) requestAnimationFrame(frame);
     else running = false;
   }
   loop();
-  if (reduceMotion) addEventListener("resize", loop);
 
   function compile(type, src) {
     const s = gl.createShader(type);

@@ -1,4 +1,8 @@
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Read live (not cached) so a preference change mid-visit is honoured.
+const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Content stays visible unless this script runs: the hidden reveal state is gated on this class.
+document.documentElement.classList.add("js-reveal");
 
 // UTC clock in the nav HUD
 const clock = document.querySelector("[data-clock]");
@@ -19,10 +23,11 @@ addEventListener("pointermove", (e) => {
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/[]·—";
 function scramble(el) {
   const target = el.dataset.text ?? (el.dataset.text = el.textContent);
-  if (reduceMotion) return;
+  if (motionQuery.matches) return;
   let frame = 0;
   const total = 28;
   const run = () => {
+    if (motionQuery.matches) { el.textContent = target; return; }
     const progress = frame / total;
     el.textContent = [...target].map((ch, i) => {
       if (ch === " " || i / target.length < progress) return ch;
@@ -47,13 +52,25 @@ document.querySelectorAll(".reveal, [data-scramble]").forEach((el) => io.observe
 
 // Active nav link
 const links = [...document.querySelectorAll(".nav__links a")];
-const navIo = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    links.forEach((a) => a.classList.toggle("is-active", a.hash === `#${entry.target.id}`));
-  }
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("section[id]").forEach((s) => navIo.observe(s));
+// A thin band ~45–50% down the viewport. Margins are pixels derived from the viewport
+// height (percentage rootMargins aren't resolved against height consistently), so the
+// observer is rebuilt on resize.
+const sections = document.querySelectorAll("section[id]");
+let navIo;
+const buildNavIo = () => {
+  navIo?.disconnect();
+  const h = innerHeight;
+  navIo = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      links.forEach((a) => a.classList.toggle("is-active", a.hash === `#${entry.target.id}`));
+    }
+  }, { rootMargin: `-${Math.round(h * 0.45)}px 0px -${Math.round(h * 0.5)}px 0px` });
+  sections.forEach((s) => navIo.observe(s));
+};
+buildNavIo();
+let resizeTimer;
+addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildNavIo, 150); });
 
 // Approach timeline fills as you scroll through it
 const steps = document.querySelector("[data-progress]");

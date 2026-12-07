@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 64" role="img" aria-label="NetHuman">
+  <defs><clipPath id="nh-clip"><rect width="490" height="64"/></clipPath></defs>
+  <g clip-path="url(#nh-clip)" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M5 64V5L43 59V0"/>
+    <path transform="translate(62 0)" d="M46 5H5V59H46M5 32H40"/>
+    <path transform="translate(122 0)" d="M0 5H46M23 5V64"/>
+    <path transform="translate(182 0)" d="M5 0V64M41 0V64M5 32H41"/>
+    <path transform="translate(242 0)" d="M5 0V41A18 18 0 0 0 41 41V0"/>
+    <path transform="translate(302 0)" d="M5 64V5L28 44L51 5V64"/>
+    <path transform="translate(372 0)" d="M2 74L28 5L54 74"/>
+    <path transform="translate(442 0)" d="M5 64V5L43 59V0"/>
+  </g>
+</svg>

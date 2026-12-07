@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetHuman — AI training &amp; engineering consultancy</title>
+  <meta name="description" content="NetHuman helps teams put AI into production: hands-on training, AI engineering and pragmatic advisory.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+  <script type="module" src="hero.js"></script>
+</head>
+<body>
+  <a class="skip" href="#services">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="NetHuman — back to top">
+      <svg class="nav__mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M50.4 45.2A23 23 0 1 1 52.6 22" fill="none" stroke="currentColor" stroke-width="8"/><circle cx="54" cy="34" r="6" fill="var(--accent)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg>
+      <svg class="nav__wordmark" viewBox="0 0 490 64" aria-hidden="true"><use href="#wordmark"/></svg>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#services"><span>1.0</span>Services</a>
+      <a href="#approach"><span>2.0</span>Approach</a>
+      <a href="#about"><span>3.0</span>About</a>
+      <a href="#contact"><span>4.0</span>Contact</a>
+    </nav>
+    <div class="nav__hud mono" aria-hidden="true">
+      <span class="dot"></span> SYS ONLINE <span class="sep">/</span> <span data-clock>00:00:00</span> UTC
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- [0.0] HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="hero__inner">
+        <p class="label mono" data-scramble>[ 0.0 ] AI TRAINING &amp; ENGINEERING CONSULTANCY</p>
+        <h1 class="hero__wordmark">
+          <span class="sr-only">NetHuman</span>
+          <svg viewBox="0 0 490 64" aria-hidden="true"><use href="#wordmark"/></svg>
+        </h1>
+        <p id="hero-title" class="hero__title">AI, engineered<br>for humans.</p>
+        <p class="hero__lede">Training and engineering for teams that want AI in production, not in a slide deck.</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#contact">Book an intro call <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#services">See services</a>
+        </div>
+      </div>
+
+      <dl class="hero__readout mono" aria-hidden="true">
+        <div><dt>STATUS</dt><dd><span class="dot"></span>ACCEPTING ENGAGEMENTS</dd></div>
+        <div><dt>MODE</dt><dd>REMOTE / ON-SITE</dd></div>
+        <div><dt>CURSOR</dt><dd data-cursor>X 0000 · Y 0000</dd></div>
+      </dl>
+      <a class="hero__scroll mono" href="#services" aria-label="Scroll to services">SCROLL <span></span></a>
+    </section>
+
+    <div class="marquee mono" aria-hidden="true">
+      <div class="marquee__track">
+        <span>CLAUDE CODE · AGENTS · MCP · EVALS · RAG · AUTOMATION · GOVERNANCE · ENABLEMENT · </span>
+        <span>CLAUDE CODE · AGENTS · MCP · EVALS · RAG · AUTOMATION · GOVERNANCE · ENABLEMENT · </span>
+      </div>
+    </div>
+
+    <!-- [1.0] SERVICES -->
+    <section id="services" class="section" aria-labelledby="services-title">
+      <header class="section__head">
+        <p class="label mono" data-scramble>[ 1.0 ] SERVICES</p>
+        <h2 id="services-title" class="reveal">What we do</h2>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card__id mono">1.1</p>
+          <h3>AI Training</h3>
+          <p>Hands-on workshops that take teams from curious to capable: agentic coding, prompt and context engineering, and safe-use practices that stick.</p>
+          <ul class="tags mono"><li>Workshops</li><li>Team enablement</li><li>Exec briefings</li></ul>
+          <span class="card__scan" aria-hidden="true"></span>
+        </article>
+        <article class="card reveal">
+          <p class="card__id mono">1.2</p>
+          <h3>AI Engineering</h3>
+          <p>Agents, integrations and automations built into the systems you already run, with evaluation and observability from day one.</p>
+          <ul class="tags mono"><li>Agents &amp; MCP</li><li>Evals</li><li>Integrations</li></ul>
+          <span class="card__scan" aria-hidden="true"></span>
+        </article>
+        <article class="card reveal">
+          <p class="card__id mono">1.3</p>
+          <h3>Advisory</h3>
+          <p>Strategy, tooling choices and governance that survive contact with security review and audit. Adoption that's pragmatic, not performative.</p>
+          <ul class="tags mono"><li>Roadmaps</li><li>Governance</li><li>Vendor selection</li></ul>
+          <span class="card__scan" aria-hidden="true"></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- [2.0] APPROACH -->
+    <section id="approach" class="section section--grid" aria-labelledby="approach-title">
+      <header class="section__head">
+        <p class="label mono" data-scramble>[ 2.0 ] APPROACH</p>
+        <h2 id="approach-title" class="reveal">How engagements run</h2>
+      </header>
+      <ol class="steps" data-progress>
+        <li class="step reveal"><span class="step__n mono">00</span><h3>Discover</h3><p>A short, fixed-price scoping sprint. Where AI genuinely helps, and where it doesn't.</p></li>
+        <li class="step reveal"><span class="step__n mono">01</span><h3>Prototype</h3><p>Working software against your real data in weeks, not quarters.</p></li>
+        <li class="step reveal"><span class="step__n mono">02</span><h3>Ship</h3><p>Hardened, evaluated and observable. Handed over with runbooks.</p></li>
+        <li class="step reveal"><span class="step__n mono">03</span><h3>Enable</h3><p>Your team trained to own it, extend it, and build the next one themselves.</p></li>
+      </ol>
+    </section>
+
+    <!-- [3.0] ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <header class="section__head">
+        <p class="label mono" data-scramble>[ 3.0 ] ABOUT</p>
+        <h2 id="about-title" class="reveal">Engineers first.</h2>
+      </header>
+      <div class="about">
+        <p class="about__copy reveal">NetHuman is run by practitioners who put AI into real production IT every day: automating operations, wiring agents into the tools teams already use, and keeping it all secure and auditable. We teach what we build, and we build what we'd want to maintain.</p>
+        <dl class="specs mono reveal">
+          <div><dt>FOCUS</dt><dd>Applied AI · IT engineering</dd></div>
+          <div><dt>STACK</dt><dd>Claude · AWS · Terraform</dd></div>
+          <div><dt>BASE</dt><dd>UK · Remote-first</dd></div>
+          <div><dt>AVAILABILITY</dt><dd>Limited · Q1 2027</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- [4.0] CONTACT -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <p class="label mono" data-scramble>[ 4.0 ] CONTACT</p>
+      <h2 id="contact-title" class="contact__title reveal">Let's talk.</h2>
+      <p class="contact__lede reveal">Tell us what you're trying to do. We'll tell you honestly whether AI is the answer.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--solid" href="mailto:hello@nethuman.example">hello@nethuman.example <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#">Book a 30-min call</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span data-year>2026</span> NETHUMAN</span>
+    <span>NO COOKIES · NO TRACKERS</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <!-- Wordmark symbol, drawn to be reused by <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wordmark" viewBox="0 0 490 64">
+      <clipPath id="wm-clip"><rect width="490" height="64"/></clipPath>
+      <g clip-path="url(#wm-clip)" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round">
+        <path d="M5 64V5L43 59V0"/>
+        <path transform="translate(62 0)" d="M46 5H5V59H46M5 32H40"/>
+        <path transform="translate(122 0)" d="M0 5H46M23 5V64"/>
+        <path transform="translate(182 0)" d="M5 0V64M41 0V64M5 32H41"/>
+        <path transform="translate(242 0)" d="M5 0V41A18 18 0 0 0 41 41V0"/>
+        <path transform="translate(302 0)" d="M5 64V5L28 44L51 5V64"/>
+        <path transform="translate(372 0)" d="M2 74L28 5L54 74"/>
+        <path transform="translate(442 0)" d="M5 64V5L43 59V0"/>
+      </g>
+    </symbol>
+  </svg>
+</body>
+</html>

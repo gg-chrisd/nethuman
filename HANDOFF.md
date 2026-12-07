@@ -4,6 +4,12 @@ This repo holds a working mock of a one-page consultancy site. This doc is for w
 
 ![Hero](docs/hero-desktop.png)
 
+## Starting a session
+
+1. In Conductor, add the repository by cloning `git@github.com:gg-chrisd/nethuman.git`, then open a workspace on it. The default branch is `main`.
+2. Suggested first prompt: *"Read HANDOFF.md and CLAUDE.md. Merge PR #1 if it's still open, enable GitHub Pages from `main`, then work through Next steps from step 2."*
+3. The repo's `CLAUDE.md` holds the standing rules: no Jira, no Copilot, never push to `main`, signed commits.
+
 ## Brief
 
 - A personal AI consultancy offering AI training, AI engineering consultancy and possibly other services later.
@@ -33,7 +39,8 @@ This repo holds a working mock of a one-page consultancy site. This doc is for w
 
 ## Current state
 
-- **PR #1** (`feat/mvp-mock`) contains the full mock and these docs. Pages isn't enabled yet.
+- **[PR #1](https://github.com/gg-chrisd/nethuman/pull/1)** (`feat/mvp-mock`) contains the full mock and these docs. It's open and ready to merge. Pages isn't enabled yet.
+  - Two Copilot review passes were run before we decided against Copilot on personal repos. All 8 findings were fixed and their threads resolved: reduced-motion changes are now followed live, the shader `smoothstep` edges are correct, content is visible without JS, the active-nav band uses pixel margins and clears at the hero, the marquee has no gap, and the grid mask no longer fades content.
 - Sections: hero, services (Training, Engineering, Advisory), approach (Discover, Prototype, Ship, Enable), about, contact.
 - Checked at 1440×900 and 390×844 with Playwright and Chromium's headless shell. The system Chrome crashes in headless mode with WebGL, so use Playwright's bundled `chromium_headless_shell`.
 

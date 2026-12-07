@@ -12,7 +12,7 @@ function init() {
   const vert = `#version 300 es
   in vec3 aPos;
   in float aSeed;
-  uniform float uTime, uAspect, uScroll, uDpr, uScale;
+  uniform float uTime, uAspect, uScroll, uDpr, uScale, uDim;
   uniform vec2 uMouse, uOffset;
   out float vAlpha;
   out float vHot;
@@ -36,7 +36,7 @@ function init() {
     float depth = 1.0 - smoothstep(2.3, 4.6, z);
     vHot = step(0.988, aSeed);
     gl_PointSize = (1.3 + depth * 2.4 + vHot * 3.5) * uDpr;
-    vAlpha = (0.2 + depth * 0.95) * (1.0 - uScroll * 0.8);
+    vAlpha = (0.2 + depth * 0.95) * (1.0 - uScroll * 0.8) * uDim;
   }`;
 
   const frag = `#version 300 es
@@ -83,7 +83,7 @@ function init() {
   buffer("aSeed", seed, 1);
 
   const u = Object.fromEntries(
-    ["uTime", "uAspect", "uScroll", "uDpr", "uScale", "uMouse", "uOffset"].map((n) => [n, gl.getUniformLocation(program, n)])
+    ["uTime", "uAspect", "uScroll", "uDpr", "uScale", "uDim", "uMouse", "uOffset"].map((n) => [n, gl.getUniformLocation(program, n)])
   );
 
   gl.enable(gl.BLEND);
@@ -131,6 +131,10 @@ function init() {
     gl.uniform2f(u.uMouse, mouse.x, mouse.y);
     gl.uniform1f(u.uScale, wide ? 1 : Math.max(0.55, aspect * 1.15));
     gl.uniform2f(u.uOffset, wide ? 0.48 : 0, wide ? 0 : 0.42);
+    // On narrow screens the sphere sits behind the text, so dim it to keep the label readable.
+    // Brightness falls off roughly with the cube of alpha (blend + unpremultiplied canvas),
+    // so 0.8 shows at about half brightness.
+    gl.uniform1f(u.uDim, wide ? 1 : 0.8);
     gl.drawArrays(gl.POINTS, 0, SPHERE + RING);
 
     if (visible && !still) requestAnimationFrame(frame);

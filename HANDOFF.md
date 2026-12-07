@@ -50,15 +50,16 @@ This repo holds a working mock of a one-page consultancy site. This doc is for w
 - `hello@nethuman.example` and the "Book a 30-min call" button, which currently links to `#`.
 - The about copy and the specs strip (focus, stack, base, availability "Q1 2027"). They're plausible but not final.
 - The services copy and tags, and any additional services.
-- The meta description, plus social-sharing images: no `og:image` yet.
+- The meta description and share text. The `og:image` shows the current name, tagline and lede, so re-render it when they change.
 
 ## Next steps (suggested order)
 
 1. ~~**Merge PR #1 and enable Pages.**~~ Done. All asset paths are relative, so the site works under the `/nethuman/` subpath.
 2. ~~**Self-host the fonts.**~~ Done. The page makes no third-party requests, which keeps the footer's "no trackers" claim true.
 3. **Contact:** a Cal.com (or similar) booking link, and a real email address once the domain exists. If a form is wanted, use Formspree or Tally, since Pages has no backend.
-4. **Name and domain:** check trademarks (UK IPO and EUIPO) and domain availability for the final name, then buy the domain. Add a `CNAME` file and set the custom domain in Pages, with HTTPS enforced. Redraw the wordmark if the name changes.
-5. **Polish:** an `og:image` (render the hero to 1200×630), PNG and Apple touch icons, a Lighthouse pass, keyboard testing, and a dimmer hero sphere on mobile (it sits behind the label at 390px).
+4. **Name and domain:** check trademarks (UK IPO and EUIPO) and domain availability for the final name, then buy the domain. Add a `CNAME` file and set the custom domain in Pages, with HTTPS enforced. Then update the absolute URLs in `index.html` (`canonical`, `og:url`, `og:image`). If the name changes, redraw the wordmark and re-run `scripts/render-assets.mjs`.
+5. ~~**Polish.**~~ Done. Added an `og:image` and social tags, PNG and Apple touch icons (rendered by `scripts/render-assets.mjs`), an SVG favicon that switches to dark on light browser tabs, a dimmer hero sphere on narrow screens, and nav numbers with enough contrast. Keyboard check: every focus stop shows the ring and stays clear of the fixed nav.
+   - Lighthouse (headless, local): accessibility, best practices and SEO all score 100. Performance is about 70 on mobile and 77 on desktop. All of the gap is total blocking time from the WebGL hero: with `hero.js` blocked, mobile scores 100. Headless Chrome renders WebGL in software (SwiftShader), so every frame is a long task. On a real GPU the frames are cheap, so check the live site with PageSpeed Insights before optimising. Deferring the WebGL set-up until after load was tried and made mobile LCP worse (1.6 s → 2.4 s), so it was reverted.
 6. **Analytics (optional):** cookieless only (Plausible or GoatCounter), so no cookie banner is needed.
 7. **Later:** move to Astro if case studies or a blog arrive. The sections map one-to-one onto components.
 
@@ -66,6 +67,7 @@ This repo holds a working mock of a one-page consultancy site. This doc is for w
 
 - Preview: `python3 -m http.server 4321` in the repo root.
 - Curl may be blocked in agent sessions. If so, ask the user to download files to `~/Downloads` and copy them from there.
+- Lighthouse isn't installed globally. `npm install lighthouse` into a scratch folder under `.context/`, then set `CHROME_PATH` to Playwright's full Chromium (`chromium-*/chrome-mac-arm64/Google Chrome for Testing.app`), with `--chrome-flags="--headless=new --use-angle=swiftshader"`.
 - Screenshots: use Node with `playwright-core` and `executablePath` pointing at `~/Library/Caches/ms-playwright/chromium_headless_shell-*/…/chrome-headless-shell`. On this Mac the system `node` is x86_64 and gets killed, so use the nvm arm64 node at `~/.nvm/versions/node/v24.18.0/bin/node`.
 - Commits are signed. Sessions started from some tools lack `SSH_AUTH_SOCK`, so get it from `launchctl getenv SSH_AUTH_SOCK`.
 - The hero shader caught one real bug: uniform precision has to match between the vertex and fragment shaders (both use `highp`).

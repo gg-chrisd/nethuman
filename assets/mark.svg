@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NetHuman mark">
-  <path d="M50.4 45.2A23 23 0 1 1 52.6 22" fill="none" stroke="#e8e9e4" stroke-width="8" stroke-linecap="butt"/>
+  <style>
+    .ring { fill: none; stroke: #e8e9e4; }
+    .core { fill: #e8e9e4; }
+    /* Dark on light browser tabs, where the light strokes would vanish. */
+    @media (prefers-color-scheme: light) { .ring { stroke: #08090b; } .core { fill: #08090b; } }
+  </style>
+  <path class="ring" d="M50.4 45.2A23 23 0 1 1 52.6 22" stroke-width="8" stroke-linecap="butt"/>
   <circle cx="54" cy="34" r="6" fill="#ff5a1f"/>
-  <circle cx="32" cy="32" r="4" fill="#e8e9e4"/>
+  <circle class="core" cx="32" cy="32" r="4"/>
 </svg>

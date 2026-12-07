@@ -133,14 +133,18 @@ ul, ol { list-style: none; }
 .section { padding: clamp(96px, 14vw, 180px) var(--pad); position: relative; }
 .section__head { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; margin-bottom: clamp(48px, 7vw, 96px); align-items: baseline; }
 .section h2 { font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -0.035em; font-weight: 500; }
-.section--grid {
+/* The grid lives on a pseudo-element so the fade mask never touches the section's content. */
+.section--grid::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 80px 80px;
   background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
   mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
 }
+.section--grid > * { position: relative; }
 
 /* Cards */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }

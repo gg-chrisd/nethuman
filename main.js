@@ -55,7 +55,8 @@ const links = [...document.querySelectorAll(".nav__links a")];
 // A thin band ~45–50% down the viewport. Margins are pixels derived from the viewport
 // height (percentage rootMargins aren't resolved against height consistently), so the
 // observer is rebuilt on resize.
-const sections = document.querySelectorAll("section[id]");
+// The hero has no id, so when it is in the band no link matches and all are cleared.
+const sections = document.querySelectorAll("section[id], .hero");
 let navIo;
 const buildNavIo = () => {
   navIo?.disconnect();
